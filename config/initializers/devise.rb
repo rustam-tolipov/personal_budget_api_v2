@@ -16,7 +16,7 @@ Devise.setup do |config|
     jwt.revocation_requests = [
       ['DELETE', %r{^/api/v1/auth/logout$}]
     ]
-    jwt.expiration_time = 48.hours.from_now.to_i
+    jwt.expiration_time = 48.hours.to_i
   end
   # The secret key used by Devise. Devise uses this key to generate
   # random tokens. Changing this key will render invalid all existing
