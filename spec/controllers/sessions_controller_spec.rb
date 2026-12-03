@@ -7,6 +7,8 @@ describe Api::V1::SessionsController, type: :request do
   let(:logout_url) { '/api/v1/auth/logout' }
 
   context 'When logging in' do
+    include ActiveSupport::Testing::TimeHelpers
+
     before do
       login_with_api(user)
     end
@@ -17,6 +19,13 @@ describe Api::V1::SessionsController, type: :request do
 
     it 'returns 200' do
       expect(response.status).to eq(200)
+    end
+
+    it 'issues a token that expires 48 hours after login' do
+      freeze_time do
+        expiration_time = JWT.decode(auth_token.split(' ').last, nil, false).first['exp']
+        expect(expiration_time).to eq(Time.now.to_i + 48.hours)
+      end
     end
   end
 
