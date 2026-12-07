@@ -31,10 +31,17 @@ describe Api::V1::SessionsController, type: :request do
 
   context 'When logging out' do
     before do
-      auth_token = login_with_api(user)
       delete logout_url, headers: {
         Authorization: auth_token
       }
+    end
+
+    it 'rejects the old token after logout' do
+      get '/api/v1/auth/me', headers: {
+        Authorization: auth_token
+      }
+
+      expect(response.status).to eq(401)
     end
   end
 
