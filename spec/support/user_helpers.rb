@@ -5,7 +5,7 @@ module UserHelpers
     password = Faker::Internet.password
 
     @user_info ||= {
-      username: Faker::Internet.username,
+      username: Faker::Internet.username(specifier: 3),
       bio: Faker::Lorem.paragraph,
       email: Faker::Internet.email,
       password: password,
