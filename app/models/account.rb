@@ -20,7 +20,6 @@ class Account < ApplicationRecord
   has_many :transactions, dependent: :destroy
 
   validates :username, presence: true, uniqueness: { case_sensitive: false }, length: { minimum: 3 }
-  validates :email, presence: true
 
   scope :search, lambda { |query|
     if query.present?
