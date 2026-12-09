@@ -27,8 +27,4 @@ module UserHelpers
     FactoryBot.create(:account, username: user_info[:username], email: user_info[:email],
                                 password: user_info[:password], password_confirmation: user_info[:password_confirmation])
   end
-
-  def create_member
-    FactoryBot.create(:member, username: Faker::Internet.username, bio: Faker::Lorem.paragraph, user_id: create_user.id)
-  end
 end
