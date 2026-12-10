@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_10_20_130425) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_10_035132) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -102,7 +102,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_10_20_130425) do
     t.index ["budget_id"], name: "index_transactions_on_budget_id"
   end
 
-  add_foreign_key "accounts", "family_groups", column: "active_family_group_id"
+  add_foreign_key "accounts", "family_groups", column: "active_family_group_id", on_delete: :nullify
   add_foreign_key "budgets", "accounts"
   add_foreign_key "budgets", "family_groups"
   add_foreign_key "family_group_memberships", "accounts"
