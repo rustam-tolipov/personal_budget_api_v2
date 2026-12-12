@@ -23,7 +23,7 @@ describe Api::V1::SessionsController, type: :request do
 
     it 'issues a token that expires 48 hours after login' do
       freeze_time do
-        expiration_time = JWT.decode(auth_token.split(' ').last, nil, false).first['exp']
+        expiration_time = JWT.decode(auth_token.split.last, nil, false).first['exp']
         expect(expiration_time).to eq(Time.now.to_i + 48.hours)
       end
     end
