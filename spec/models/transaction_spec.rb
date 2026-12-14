@@ -1,0 +1,17 @@
+require 'rails_helper'
+
+RSpec.describe Transaction, type: :model do
+  let(:account) { Account.create!(username: 'Tester', email: 'tester@email.com', password: 'bin!bang!') }
+  let(:another_account) do
+    Account.create!(username: 'AnotherTester', email: 'another_tester@email.com', password: 'bin!bang!')
+  end
+
+  it 'rejects a transaction on a budget owned by another account' do
+    budget = Budget.create!(name: 'Utils', budget_type: 0, limit: 50, account: account)
+    transaction = described_class.new(name: 'Electracity', amount: 20, transaction_type: 0, account: another_account,
+                                      budget: budget)
+
+    transaction.valid?
+    expect(transaction.errors[:account]).to include('does not own this budget')
+  end
+end
