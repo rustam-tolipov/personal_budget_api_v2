@@ -14,4 +14,12 @@ RSpec.describe Transaction, type: :model do
     transaction.valid?
     expect(transaction.errors[:account]).to include('does not own this budget')
   end
+
+  it "accepts a transaction on the account's own budget" do
+    budget = Budget.create!(name: 'Utils', budget_type: 0, limit: 50, account: account)
+    transaction = described_class.new(name: 'Electracity', amount: 20, transaction_type: 0, account: account,
+                                      budget: budget)
+
+    expect(transaction).to be_valid
+  end
 end
