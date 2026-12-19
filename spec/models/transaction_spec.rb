@@ -22,4 +22,13 @@ RSpec.describe Transaction, type: :model do
 
     expect(transaction).to be_valid
   end
+
+  it 'rejects a transaction on a family budget when the account is not a member' do
+    budget = Budget.create!(name: 'Utils', budget_type: 0, limit: 50, family_group: FamilyGroup.create!(name: 'Own'))
+    transaction = described_class.new(name: 'Electracity', amount: 20, transaction_type: 0, account: another_account,
+                                      budget: budget)
+
+    transaction.valid?
+    expect(transaction.errors[:account]).to include('is not a member of this group')
+  end
 end
