@@ -9,6 +9,7 @@ class Transaction < ApplicationRecord
   validates :transaction_type, presence: true
 
   validate :account_matches_budget_owner, if: -> { budget.present? }
+  validate :account_member_of_budget_group, if: -> { budget.family_group.present? }
 
   private
 
@@ -16,5 +17,11 @@ class Transaction < ApplicationRecord
     return unless budget.account_id.present? && budget.account_id != account_id
 
     errors.add(:account, 'does not own this budget')
+  end
+
+  def account_member_of_budget_group
+    return if budget.family_group.accounts.include?(account)
+
+    errors.add(:account, 'is not a member of this group')
   end
 end
