@@ -9,7 +9,7 @@ class Transaction < ApplicationRecord
   validates :transaction_type, presence: true
 
   validate :account_matches_budget_owner, if: -> { budget.present? }
-  validate :account_member_of_budget_group, if: -> { budget.family_group.present? }
+  validate :account_member_of_budget_group, if: -> { budget&.family_group.present? }
 
   private
 

@@ -31,4 +31,10 @@ RSpec.describe Transaction, type: :model do
     transaction.valid?
     expect(transaction.errors[:account]).to include('is not a member of this group')
   end
+
+  it 'accepts a transaction without a budget' do
+    transaction = described_class.new(name: 'Electracity', amount: 20, transaction_type: 0, account: account)
+
+    expect(transaction).to be_valid
+  end
 end
