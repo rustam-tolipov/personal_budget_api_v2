@@ -37,4 +37,13 @@ RSpec.describe Transaction, type: :model do
 
     expect(transaction).to be_valid
   end
+
+  it 'accepts a transaction on a family budget when the account is a member' do
+    family_group = FamilyGroup.create!(name: 'Own', accounts: [account])
+    budget = Budget.create!(name: 'Utils', budget_type: 0, limit: 50, family_group: family_group)
+    transaction = described_class.new(name: 'Electracity', amount: 20, transaction_type: 0, account: account,
+                                      budget: budget)
+
+    expect(transaction).to be_valid
+  end
 end
